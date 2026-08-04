@@ -11,6 +11,8 @@ The project is designed as a single-machine systems prototype. It demonstrates
 delivery and recovery semantics using real localhost TCP, UDP, HTTP, and SQLite,
 not a hosted production service.
 
+![Reliable Webhook Delivery Platform overview](docs/assets/reliable-webhook-delivery-cover-v1.png)
+
 ## Workload
 
 `POST /v1/deliveries` accepts an event identity, event type, registered endpoint
@@ -52,6 +54,8 @@ The manager dispatches only to connected, healthy, non-drained, idle workers.
 The receiver commits a receipt under the idempotency key before acknowledging a
 request. If the acknowledgement is lost, the retry returns the stored receipt
 without repeating the logical side effect.
+
+![Webhook delivery architecture](docs/assets/reliable-webhook-delivery-architecture-v1.png)
 
 ## Quick start
 
@@ -95,6 +99,8 @@ python -m demo.webhook_delivery --scenario manager_restart
 Measured values are intentionally not copied into this README. The latest local
 run, test count, Python version, timestamps, and limitations are recorded in
 [the generated report](results/WEBHOOK_DELIVERY_REPORT.md).
+
+![Reliability benchmark evidence](docs/assets/reliable-webhook-delivery-evidence-v1.png)
 
 ## API
 
