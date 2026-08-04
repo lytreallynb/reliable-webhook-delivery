@@ -1,0 +1,20 @@
+{"event": "scenario_started", "scenario": "baseline", "timestamp": 1785878600.7977128}
+{"event": "scenario_completed", "scenario": "baseline", "timestamp": 1785878601.1749508}
+{"actions": ["http_500", "http_500"], "event": "failure_plan_configured", "scenario": "transient_500", "timestamp": 1785878601.335456}
+{"event": "terminal_state_reached", "scenario": "transient_500", "status": "delivered", "timestamp": 1785878601.5828302}
+{"actions": ["http_429"], "event": "failure_plan_configured", "scenario": "rate_limit_429", "timestamp": 1785878601.7427971}
+{"event": "terminal_state_reached", "scenario": "rate_limit_429", "status": "delivered", "timestamp": 1785878601.84523}
+{"actions": ["http_422"], "event": "failure_plan_configured", "scenario": "permanent_422", "timestamp": 1785878602.047199}
+{"event": "terminal_state_reached", "scenario": "permanent_422", "status": "dead_lettered", "timestamp": 1785878602.110076}
+{"actions": ["commit_timeout"], "event": "failure_plan_configured", "scenario": "commit_before_ack_loss", "timestamp": 1785878602.255393}
+{"event": "terminal_state_reached", "scenario": "commit_before_ack_loss", "status": "delivered", "timestamp": 1785878602.474435}
+{"event": "scenario_started", "scenario": "worker_death", "timestamp": 1785878603.3713222}
+{"event": "worker_stopped_before_send", "scenario": "worker_death", "timestamp": 1785878603.412053, "worker_id": "w1"}
+{"event": "reclaimed_delivery_completed", "scenario": "worker_death", "timestamp": 1785878603.715199, "worker_id": "w2"}
+{"event": "scenario_started", "scenario": "manager_restart", "timestamp": 1785878603.880695}
+{"event": "manager_restarted", "scenario": "manager_restart", "timestamp": 1785878603.88968}
+{"event": "persisted_delivery_completed", "scenario": "manager_restart", "timestamp": 1785878604.016244}
+{"event": "scenario_started", "scenario": "slow_worker", "timestamp": 1785878604.197463}
+{"event": "worker_degraded", "factor": 3.0, "scenario": "slow_worker", "timestamp": 1785878604.23646, "worker_id": "w2"}
+{"event": "worker_drained", "reason": "p99_latency_above_target", "scenario": "slow_worker", "timestamp": 1785878604.908792, "worker_id": "w2"}
+{"event": "scenario_completed", "scenario": "slow_worker", "timestamp": 1785878605.0332491}
